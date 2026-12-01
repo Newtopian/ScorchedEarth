@@ -69,4 +69,9 @@ class SeriesRepository(
     suspend fun deleteSeries(seriesId: String) {
         seriesDao.deleteById(seriesId)
     }
+
+    /** Manual override for the piece's "facing picture" - see Media.stage / pickCoverMedia. */
+    suspend fun setCoverMedia(pieceId: String, mediaId: String?) {
+        pieceDao.setCoverMedia(pieceId, mediaId)
+    }
 }

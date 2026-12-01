@@ -24,5 +24,7 @@ data class Piece(
     val label: String?,
     val outcome: Outcome,
     val notes: String,
-    val createdAt: Long
+    val createdAt: Long,
+    /** Manual override for the "facing picture" (gallery/browse cover) - null falls back to automatic selection, see [dev.daigno.scorched.data.model.pickCoverMedia]. */
+    val coverMediaId: String? = null
 )

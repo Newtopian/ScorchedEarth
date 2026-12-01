@@ -10,7 +10,8 @@ Despite the name/package (`dev.daigno.scorched`), this project is a **pottery lo
 - [[Build Environment]] — dev shell, SDK, Gradle setup
 - [[Architecture]] — app structure and design
 - [[Decisions]] — decision log
+- [[Issues]] — lightweight issue tracker (see `../CLAUDE.md` for the format)
 
 ## Status
 
-Environment scaffolding complete. MVP spec and architecture drafted. First implementation pass done (Room schema, all 5 MVP screens + the implicit photo-preview step, Compose Navigation) — compiles and packages via `assembleDebug`, but not yet run/clicked through on a device or emulator. See [[Decisions]] (2026-12-01, "MVP implementation pass").
+Environment scaffolding complete. MVP implemented and verified on-device (Fairphone 6, wireless debugging): Room schema, all MVP screens, Gallery Grid/Browse modes, series-wide photo browsing, manual cover photos, and delete for pieces/series. See [[Decisions]] for the running history, [[Issues]] for known gaps (e.g. destructive schema migrations).

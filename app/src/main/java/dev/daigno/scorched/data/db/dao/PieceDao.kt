@@ -31,4 +31,7 @@ interface PieceDao {
 
     @Query("SELECT COUNT(*) FROM pieces WHERE seriesId = :seriesId")
     suspend fun countForSeries(seriesId: String): Int
+
+    @Query("UPDATE pieces SET coverMediaId = :mediaId WHERE id = :pieceId")
+    suspend fun setCoverMedia(pieceId: String, mediaId: String?)
 }

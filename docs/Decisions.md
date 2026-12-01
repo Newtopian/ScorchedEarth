@@ -40,6 +40,14 @@ Implementation choices not already covered by the spec/architecture docs:
 
 Also changed: post-save navigation now goes to the saved piece's own detail page, not its (possibly implicit, unnamed) series page - more direct, and avoids landing on a generic "Series" screen for a one-off piece.
 
+## 2026-12-01 — Gallery Browse mode and manual cover photos
+
+Added a second Gallery mode (toggle in the top bar): **Browse** swipes piece-by-piece across the whole collection full-bleed (cover photo, label, outcome per piece), tapping opens the piece's series. This sits alongside the existing **Grid** mode rather than replacing it. See [[Spec - Pottery Logbook]] "Cover photo" and the Gallery screen entry.
+
+Added `Piece.coverMediaId` (nullable) so the potter can manually pick a piece's "facing picture" instead of relying on the automatic rule (latest finished-stage photo, else most recent) — long-press a thumbnail on the piece detail screen, highlighted border shows the current cover. One shared resolver function (`pickCoverMedia`) is used everywhere a cover is picked (gallery tiles, series member grid, browse mode) so the override is consistent rather than a per-screen concept.
+
+**Schema note**: this bumped the Room database version (1 → 2) with `fallbackToDestructiveMigration()` rather than a real migration — deliberate for now, since the app is pre-release and the schema is still moving; each version bump wipes local data. Revisit (write real migrations) before this ships to anyone besides this dev device. Verified on-device (Fairphone 6): mode toggle, browse pager swipe + tap-to-series, long-press cover selection, and the cover propagating to both the gallery tile and series member grid all confirmed working.
+
 ## 2026-11-10 — Initial scaffolding
 
 - **Platform**: Android, starting as a self-contained app (`dev.daigno.scorched`).

@@ -13,7 +13,7 @@ See [[Decisions]] (2026-12-01 entry) for the competitive scan. Summary: every ex
 - **Series**
   - `id`, `name` (nullable — see implicit series below), `notes`, `createdAt`
 - **Piece**
-  - `id`, `seriesId` (FK, required), `label` (optional, e.g. "mug 3 of 6"), `outcome` (in-progress / success / failure), `notes`, `createdAt`
+  - `id`, `seriesId` (FK, required), `label` (optional, e.g. "mug 3 of 6"), `outcome` (in-progress / success / failure), `notes`, `createdAt`, `coverMediaId` (nullable FK to Media — manual cover override, see below)
 - **Media**
   - `id`, `pieceId` (FK), `uri`, `type` (photo for MVP; `video` reserved, see Phase 2), `stage` (forming / bisque / glazing / finished — see below), `caption` (optional), `sortOrder`
 - **Tag**
@@ -40,13 +40,19 @@ Consequences for the UI: the piece detail view groups photos by stage, but only 
 
 Because stage lives on Media per-piece, **a series's members don't share a stage any more than they share an outcome** — a batch thrown together routinely has some pieces finished, one still glazing, and another just bisque-fired, all at the same time. The series view shows each member's own stage tag alongside its own outcome ring; the two are independent per piece, and neither rolls up into a single value for the series (see composition bar, below).
 
+### Cover photo
+
+A piece's "facing picture" — shown in the gallery tile, the series member grid, and Browse mode (below) — is automatic by default (prefer the latest `finished`-stage photo, else the most recent photo of any stage), but the potter can override it: long-pressing any thumbnail on the piece detail screen sets `Piece.coverMediaId` and shows a highlighted border on the chosen thumbnail. One resolver function (prefer the manual choice, else fall back to automatic) is used everywhere a cover is picked, so the override is consistent across the gallery, series view, and browse mode rather than being a per-screen concept.
+
 ### Representing state: piece vs. series
 
 A Piece genuinely has one `outcome` at a time, so it's always shown as a single status indicator (chip/color). A **Series is not a single state** — a batch routinely ends up with a mix (e.g. 5 success, 1 failure), and collapsing that to one verdict hides the failure. So a series is never shown with a single status chip; instead its UI represents the *distribution* of its members' outcomes — a proportional composition indicator (share of success/failure/in-progress) plus a counts caption (e.g. "5 success · 1 failure"). This applies anywhere a series is summarized at a glance (gallery tile, series view header). See the Gallery and Series view mockups for the composition-bar treatment.
 
 ## MVP screens
 
-- **Gallery** — grid of all pieces (cover = latest `finished`-stage photo, falling back to most recent photo of any stage), single-piece series shown flat, multi-piece series shown grouped/badged. Filter/group by series or by tag.
+- **Gallery** — two modes, toggled from the top bar:
+  - **Grid** — all pieces as tiles (cover photo per piece/series — see Cover photo below), single-piece series shown flat, multi-piece series shown grouped/badged. Filter/group by series or by tag.
+  - **Browse** — full-bleed, swipe piece-by-piece across the whole collection (flattened across all series, one stop per piece showing its cover photo, label, and outcome). Tapping the photo opens that piece's series, not the piece itself — browsing is about flipping through everything made, tapping drills into the batch it came from.
 - **Series view** — a swipeable photo browser up top (every photo across every piece in the series, flattened and ordered piece-by-piece/stage-by-stage, each tagged with its piece and stage since swiping crosses piece boundaries), with the grid of member pieces and batch notes below for jumping straight to a specific piece. Series name/notes editable.
 - **Piece detail** — photo set grouped by lifecycle stage (only populated stages shown), notes, outcome, tags, parent series link. Overflow menu: delete piece (cascades its photos/tags; if it was the series' last piece, the now-empty series is deleted too).
 - **Add/edit piece** — photo capture/picker (tag the batch with a stage), notes, outcome, tags, series picker (defaults to "new implicit series").

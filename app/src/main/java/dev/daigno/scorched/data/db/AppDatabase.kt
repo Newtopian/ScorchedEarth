@@ -17,7 +17,7 @@ import dev.daigno.scorched.data.db.entity.Tag
 
 @Database(
     entities = [Series::class, Piece::class, Media::class, Tag::class, PieceTagCrossRef::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -37,7 +37,11 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "pottery-logbook.db"
-                ).build().also { instance = it }
+                )
+                    // Pre-release dev builds: no real migrations yet, schema still moving.
+                    // Revisit before shipping - this wipes local data on every version bump.
+                    .fallbackToDestructiveMigration()
+                    .build().also { instance = it }
             }
     }
 }

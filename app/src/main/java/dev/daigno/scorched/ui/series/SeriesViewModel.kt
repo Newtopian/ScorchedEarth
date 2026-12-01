@@ -6,6 +6,7 @@ import dev.daigno.scorched.data.db.relation.PieceWithDetails
 import dev.daigno.scorched.data.db.relation.SeriesWithPieces
 import dev.daigno.scorched.data.model.Outcome
 import dev.daigno.scorched.data.model.Stage
+import dev.daigno.scorched.data.model.pickCoverMedia
 import dev.daigno.scorched.data.repository.SeriesRepository
 import dev.daigno.scorched.ui.components.OutcomeCounts
 import dev.daigno.scorched.ui.components.toCounts
@@ -81,7 +82,7 @@ private fun PieceWithDetails.toSeriesPhotos(): List<SeriesPhotoUi> =
         }
 
 private fun PieceWithDetails.toMemberUi(): SeriesMemberUi {
-    val cover = media.firstOrNull { it.stage == Stage.FINISHED } ?: media.firstOrNull()
+    val cover = pickCoverMedia(piece, media)
     return SeriesMemberUi(
         pieceId = piece.id,
         label = piece.label ?: "Untitled",

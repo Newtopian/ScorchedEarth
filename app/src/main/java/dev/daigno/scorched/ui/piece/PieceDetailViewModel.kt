@@ -7,6 +7,7 @@ import dev.daigno.scorched.data.db.entity.Tag
 import dev.daigno.scorched.data.db.relation.PieceWithDetails
 import dev.daigno.scorched.data.model.Outcome
 import dev.daigno.scorched.data.model.Stage
+import dev.daigno.scorched.data.model.pickCoverMedia
 import dev.daigno.scorched.data.repository.SeriesRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -25,7 +26,9 @@ data class PieceDetailUi(
     val outcome: Outcome,
     val notes: String,
     val tags: List<Tag>,
-    val mediaByStage: List<Pair<Stage, List<Media>>>
+    val mediaByStage: List<Pair<Stage, List<Media>>>,
+    /** The currently effective "facing picture" - manual override if set, else automatic. */
+    val coverMediaId: String?
 )
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -52,6 +55,13 @@ class PieceDetailViewModel(
             onDeleted()
         }
     }
+
+    /** Long-pressing a thumbnail sets it as this piece's facing picture. */
+    fun setCover(mediaId: String) {
+        viewModelScope.launch {
+            seriesRepository.setCoverMedia(pieceId, mediaId)
+        }
+    }
 }
 
 private fun PieceWithDetails.toDetailUi(seriesName: String?): PieceDetailUi {
@@ -68,6 +78,7 @@ private fun PieceWithDetails.toDetailUi(seriesName: String?): PieceDetailUi {
         outcome = piece.outcome,
         notes = piece.notes,
         tags = tags,
-        mediaByStage = mediaByStage
+        mediaByStage = mediaByStage,
+        coverMediaId = pickCoverMedia(piece, media)?.id
     )
 }
