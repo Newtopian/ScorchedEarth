@@ -1,6 +1,8 @@
 # Scorched Earth
 
-An Android application. Project is in early scaffolding — game design and implementation TBD.
+An Android pottery logbook app — a single place for photos, video, and process notes (clay, weight, trimming, bisque/glaze firing) for pottery pieces and series. The project name/package are a holdover from early scaffolding; see [docs/Decisions.md](docs/Decisions.md).
+
+Project is spec'd (see [docs/Spec - Pottery Logbook.md](<docs/Spec - Pottery Logbook.md>)); implementation not yet started.
 
 ## Getting started
 
