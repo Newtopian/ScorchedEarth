@@ -12,11 +12,12 @@ Or, with [direnv](https://direnv.net/) installed, just `cd` into the repo — `.
 
 ## What's provided
 
-- JDK 17 (`JAVA_HOME` set automatically)
+- JDK 21 (`JAVA_HOME` set automatically)
 - Android SDK via `pkgs.androidenv` (`ANDROID_SDK_ROOT` / `ANDROID_HOME` set automatically)
   - platform-tools, build-tools 35.0.0, platforms 34 & 35, cmdline-tools
 - Gradle 8.14.6
 - Android Studio (launch with `android-studio .` from inside the shell — it picks up `ANDROID_SDK_ROOT` automatically, so it won't prompt to re-download the SDK)
+- GitHub CLI (`gh`) — for issues/PRs against the repo. Needs a one-time `gh auth login` per machine (not tracked by the flake); `git push`/`pull` over SSH don't need it.
 
 ## Building
 

@@ -48,6 +48,10 @@ Added `Piece.coverMediaId` (nullable) so the potter can manually pick a piece's 
 
 **Schema note**: this bumped the Room database version (1 → 2) with `fallbackToDestructiveMigration()` rather than a real migration — deliberate for now, since the app is pre-release and the schema is still moving; each version bump wipes local data. Revisit (write real migrations) before this ships to anyone besides this dev device. Verified on-device (Fairphone 6): mode toggle, browse pager swipe + tap-to-series, long-press cover selection, and the cover propagating to both the gallery tile and series member grid all confirmed working.
 
+## 2026-12-01 — Add GitHub CLI to the dev shell
+
+Added `pkgs.gh` to `flake.nix`'s devShell so `gh` is available without a global install, for working with issues/PRs against the repo directly from the shell. Authentication (`gh auth login`) is a one-time per-machine step, not something the flake can/should track.
+
 ## 2026-11-10 — Initial scaffolding
 
 - **Platform**: Android, starting as a self-contained app (`dev.daigno.scorched`).

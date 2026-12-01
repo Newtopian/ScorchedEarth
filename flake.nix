@@ -45,6 +45,7 @@
           androidSdk
           pkgs.gradle
           pkgs.android-studio
+          pkgs.gh
         ];
 
         ANDROID_SDK_ROOT = "${androidSdk}/libexec/android-sdk";
